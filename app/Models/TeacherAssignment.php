@@ -13,6 +13,11 @@ class TeacherAssignment extends Model {
         'class_group_id',
         'academic_year_id',
         'semester_id',
+        'is_active',
+    ];
+
+    protected $casts = [
+        'is_active' => 'boolean',
     ];
 
     public function teacher(): BelongsTo {

@@ -34,16 +34,16 @@ class AcademicFoundationTest extends TestCase
         $this->assertNotNull(Semester::active());
 
         $sd = School::where('level', 'SD')->firstOrFail();
-        $smp = School::where('level', 'SMP')->firstOrFail();
-        $sma = School::where('level', 'SMA')->firstOrFail();
+        $mts = School::where('level', 'MTs')->firstOrFail();
+        $ma = School::where('level', 'MA')->firstOrFail();
 
         $this->assertEquals(6, GradeLevel::where('school_id', $sd->id)->count());
-        $this->assertEquals(3, GradeLevel::where('school_id', $smp->id)->count());
-        $this->assertEquals(3, GradeLevel::where('school_id', $sma->id)->count());
+        $this->assertEquals(3, GradeLevel::where('school_id', $mts->id)->count());
+        $this->assertEquals(3, GradeLevel::where('school_id', $ma->id)->count());
 
         $this->assertEquals(30, Student::where('school_id', $sd->id)->count());
-        $this->assertEquals(15, Student::where('school_id', $smp->id)->count());
-        $this->assertEquals(15, Student::where('school_id', $sma->id)->count());
+        $this->assertEquals(15, Student::where('school_id', $mts->id)->count());
+        $this->assertEquals(15, Student::where('school_id', $ma->id)->count());
         $this->assertEquals(60, StudentEnrollment::where('status', 'active')->count());
         $this->assertGreaterThan(0, TeacherAssignment::count());
     }

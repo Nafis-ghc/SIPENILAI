@@ -59,9 +59,12 @@ class GradebookController extends Controller {
 
             $calculator = new AssessmentCalculator($weightsArr, $kkm);
 
-            // Group raw scores by assessment type
+            // Group raw scores by assessment type (hanya nilai valid berstatus graded & non-null)
             $rawScores = [];
             foreach ($allScores->get($sid, collect()) as $sc) {
+                if ($sc->score === null || ($sc->status !== null && $sc->status !== Score::STATUS_GRADED)) {
+                    continue;
+                }
                 $a = $assessmentMap->get($sc->assessment_id);
                 if (!$a) continue;
                 $rawScores[$a->type][] = [

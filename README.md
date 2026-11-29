@@ -1,6 +1,6 @@
 # SIPENILAI — Sistem Penilaian Terpadu (Laravel 13 + PHP 8.3+)
 
-Sistem penilaian terpusat untuk Yayasan Al Fatah Gondang yang menaungi unit pendidikan **SD (Kelas 1–6), SMP (Kelas 7–9), SMA (Kelas 10–12), dan SMK**. Dilengkapi Role-Based Access Control (RBAC), mesin penilaian otomatis (normalisasi skor, bobot, KKM, predikat, remedial), workflow persetujuan & kunci periode, audit log, serta rapor snapshot siap cetak PDF.
+Sistem penilaian terpusat untuk Yayasan Takhasus Gondang yang menaungi unit pendidikan **SD (Kelas 1–6), SMP (Kelas 7–9), SMA (Kelas 10–12), dan SMK**. Dilengkapi Role-Based Access Control (RBAC), mesin penilaian otomatis (normalisasi skor, bobot, KKM, predikat, remedial), workflow persetujuan & kunci periode, audit log, serta rapor snapshot siap cetak PDF.
 
 ---
 

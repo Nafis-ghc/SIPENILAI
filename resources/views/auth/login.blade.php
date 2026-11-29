@@ -24,8 +24,8 @@
     <div class="text-center mb-4">
         <div class="display-5">📚</div>
         <h2 class="fw-bold">SIPENILAI</h2>
-        <p class="text-muted mb-0">Yayasan Al Fatah Gondang</p>
-        <small class="text-secondary">SD · SMP · SMA · SMK</small>
+        <p class="text-muted mb-0">Yayasan Takhasus</p>
+        <small class="text-secondary">SD · MTS · MA </small>
     </div>
 
     @if($errors->any())

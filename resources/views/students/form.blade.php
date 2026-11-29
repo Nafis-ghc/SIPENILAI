@@ -60,6 +60,8 @@
 <script>
 const levelClasses = {
     SD: ['Kelas 1', 'Kelas 2', 'Kelas 3', 'Kelas 4', 'Kelas 5', 'Kelas 6'],
+    MTs: ['Kelas 7', 'Kelas 8', 'Kelas 9'],
+    MA: ['Kelas 10', 'Kelas 11', 'Kelas 12'],
     SMP: ['Kelas 7', 'Kelas 8', 'Kelas 9'],
     SMA: ['Kelas 10', 'Kelas 11', 'Kelas 12'],
     SMK: ['Kelas 10', 'Kelas 11', 'Kelas 12']
@@ -69,8 +71,8 @@ const currentClass = @json($student->class_name);
 function updateStudentClassOptions() {
     const schoolSelect = document.getElementById('schoolSelect');
     const classSelect = document.getElementById('studentClassSelect');
-    const level = schoolSelect.options[schoolSelect.selectedIndex]?.getAttribute('data-level') || 'SMA';
-    const options = levelClasses[level] || levelClasses.SMA;
+    const level = schoolSelect.options[schoolSelect.selectedIndex]?.getAttribute('data-level') || 'MA';
+    const options = levelClasses[level] || levelClasses.MA;
 
     classSelect.innerHTML = '';
     options.forEach(c => {

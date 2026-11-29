@@ -9,7 +9,7 @@
                 Pengawasan penilaian seluruh guru di <?php echo e(auth()->user()->school?->name ?? 'Sekolah'); ?>
 
             <?php else: ?>
-                Pengawasan penilaian terpusat Yayasan Al Fatah
+                Pengawasan penilaian terpusat Yayasan Takhasus
             <?php endif; ?>
         </small>
     </div>

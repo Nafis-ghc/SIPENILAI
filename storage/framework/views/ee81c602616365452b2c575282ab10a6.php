@@ -22,7 +22,7 @@
         <aside class="col-md-2 sidebar p-3">
             <div class="brand fs-5 mb-4">
                 📚 SIPENILAI<br>
-                <small class="fw-normal">Yayasan Al Fatah</small>
+                <small class="fw-normal">Yayasan Takhasus</small>
             </div>
 
             <?php if(in_array(auth()->user()->role, ['yayasan', 'kepala', 'guru'])): ?>
@@ -36,6 +36,7 @@
                 <a href="<?php echo e(route('weights.index')); ?>">⚖️ Bobot Nilai</a>
                 <a href="<?php echo e(route('period_locks.index')); ?>">🔒 Kunci Periode</a>
                 <a href="<?php echo e(route('reports.index')); ?>">📄 Laporan</a>
+                <a href="<?php echo e(route('audit.index')); ?>">🔍 Audit Data</a>
             <?php elseif(auth()->user()->role === 'siswa'): ?>
                 <a href="<?php echo e(route('student.portal')); ?>">🏠 Dashboard Siswa</a>
                 <a href="<?php echo e(route('student.portal')); ?>">📊 Nilai Saya</a>

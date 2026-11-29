@@ -3,7 +3,7 @@
 
 <div class="row g-3 mb-4">
     @foreach([
-        ['🏫', 'Sekolah', 'schools', 'primary'],
+        ['🏫', 'Unit Sekolah', 'schools', 'primary'],
         ['👨‍🎓', 'Siswa', 'students', 'success'],
         ['👩‍🏫', 'Guru', 'teachers', 'info'],
         ['📝', 'Penilaian', 'assessments', 'warning'],
@@ -22,6 +22,78 @@
     </div>
     @endforeach
 </div>
+
+@if($u->role === 'guru')
+<div class="card p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div>
+            <h6 class="fw-bold mb-0">📚 Penugasan Mengajar Aktif</h6>
+            <small class="text-muted">
+                Kelas dan mata pelajaran berdasarkan penugasan resmi Anda
+                @if($activeSemester)
+                    ({{$activeSemester->academicYear?->name}} · Semester {{$activeSemester->name}})
+                @endif
+            </small>
+        </div>
+        <a href="{{route('assessments.create')}}" class="btn btn-sm btn-primary">+ Buat Penilaian Baru</a>
+    </div>
+
+    @if($assignments->isEmpty())
+        <div class="alert alert-warning mb-0">
+            Belum ada penugasan mengajar aktif pada periode ini. Hubungi Kepala Sekolah / Admin Unit untuk pemetaan rombel dan mata pelajaran.
+        </div>
+    @else
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Unit</th>
+                        <th>Rombel</th>
+                        <th>Mata Pelajaran</th>
+                        <th class="text-center">Siswa Terdaftar</th>
+                        <th class="text-center">Penilaian</th>
+                        <th class="text-end">Aksi Cepat</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($assignments as $asg)
+                    <tr>
+                        <td>
+                            <span class="badge bg-primary">{{$asg->school?->level ?? '-'}}</span>
+                            <span class="text-muted small ms-1">{{$asg->school?->name}}</span>
+                        </td>
+                        <td>
+                            <strong>{{$asg->classGroup?->name ?? '-'}}</strong>
+                            @if($asg->classGroup?->gradeLevel)
+                                <small class="text-muted d-block">{{$asg->classGroup->gradeLevel->code}}</small>
+                            @endif
+                        </td>
+                        <td>
+                            <strong>{{$asg->subject?->name ?? '-'}}</strong>
+                            <small class="text-muted d-block">{{$asg->subject?->code}}</small>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge bg-success bg-opacity-10 text-success border border-success-subtle">
+                                {{$asg->student_count}} Siswa
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge bg-secondary">{{$asg->assessment_count}}</span>
+                        </td>
+                        <td class="text-end">
+                            <a href="{{route('assessments.create', ['subject_id' => $asg->subject_id, 'class_name' => $asg->classGroup?->name])}}"
+                               class="btn btn-sm btn-primary">+ Nilai</a>
+                            <a href="{{route('gradebook', ['class_name' => $asg->classGroup?->name])}}"
+                               class="btn btn-sm btn-outline-primary">Gradebook</a>
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    @endif
+</div>
+@endif
 
 <div class="row g-4">
     <div class="col-md-6">

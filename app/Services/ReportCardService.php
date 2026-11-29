@@ -63,7 +63,7 @@ class ReportCardService
 
             foreach ($subjAssessments as $a) {
                 $sc = $scoresByAssessment->get($a->id);
-                if ($sc !== null) {
+                if ($sc !== null && $sc->score !== null && ($sc->status === null || $sc->status === Score::STATUS_GRADED)) {
                     $rawScores[$a->type][] = [
                         'score'     => (float) $sc->score,
                         'max_score' => (float) $a->max_score,

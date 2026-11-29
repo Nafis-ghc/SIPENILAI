@@ -11,7 +11,7 @@
                 <label class="form-label fw-semibold">Mata Pelajaran</label>
                 <select class="form-select" name="subject_id" id="subjectSelect" required onchange="updateClassOptions()">
                     @foreach($subjects as $s)
-                        <option value="{{$s->id}}" data-school-id="{{$s->school_id}}" @if(auth()->user()->subject_id == $s->id) selected @endif>
+                        <option value="{{$s->id}}" data-school-id="{{$s->school_id}}" @if(($selectedSubjectId ?? auth()->user()->subject_id) == $s->id) selected @endif>
                             @if($s->school)[{{$s->school->level}}] @endif{{$s->code}} - {{$s->name}}
                         </option>
                     @endforeach
@@ -62,6 +62,7 @@
 
 <script>
 const classesBySchool = @json($classesBySchool);
+const preselectedClass = @json($selectedClassName ?? null);
 function updateClassOptions() {
     const subjectSelect = document.getElementById('subjectSelect');
     const classSelect = document.getElementById('classSelect');
@@ -80,6 +81,7 @@ function updateClassOptions() {
             const opt = document.createElement('option');
             opt.value = c;
             opt.textContent = c;
+            if (preselectedClass && preselectedClass === c) opt.selected = true;
             classSelect.appendChild(opt);
         });
     }

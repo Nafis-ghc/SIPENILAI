@@ -14,7 +14,8 @@ use App\Http\Controllers\{
     ReportController,
     MonitoringController,
     PortalController,
-    PeriodLockController
+    PeriodLockController,
+    AuditCenterController
 };
 
 Route::get('/', fn() => redirect()->route('login'));
@@ -55,6 +56,7 @@ Route::middleware('auth')->group(function () {
         Route::get('period-locks', [PeriodLockController::class, 'index'])->name('period_locks.index');
         Route::post('period-locks', [PeriodLockController::class, 'store'])->name('period_locks.store');
         Route::delete('period-locks/{periodLock}', [PeriodLockController::class, 'destroy'])->name('period_locks.destroy');
+        Route::get('audit-data', [AuditCenterController::class, 'index'])->name('audit.index');
     });
 
     // Yayasan-only monitoring

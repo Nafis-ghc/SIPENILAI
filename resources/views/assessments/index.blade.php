@@ -8,7 +8,7 @@
             @elseif(auth()->user()->role === 'kepala')
                 Pengawasan penilaian seluruh guru di {{auth()->user()->school?->name ?? 'Sekolah'}}
             @else
-                Pengawasan penilaian terpusat Yayasan Al Fatah
+                Pengawasan penilaian terpusat Yayasan Takhasus
             @endif
         </small>
     </div>

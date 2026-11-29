@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder {
     public function run(): void {
         // 1. Schools
         $schools = [];
-        foreach ([['SD Al Fatah', 'SD'], ['SMP Al Fatah', 'SMP'], ['SMA Al Fatah', 'SMA'], ['SMK Al Fatah', 'SMK']] as [$name, $level]) {
+        foreach ([['SD Takhasus', 'SD'], ['MTs Takhasus', 'MTs'], ['MA Takhasus', 'MA'], ['SMK Takhasus', 'SMK']] as [$name, $level]) {
             $schools[$level] = School::create([
                 'name' => $name,
                 'level' => $level,
@@ -23,8 +23,8 @@ class DatabaseSeeder extends Seeder {
         }
 
         $sd = $schools['SD'];
-        $smp = $schools['SMP'];
-        $sma = $schools['SMA'];
+        $smp = $schools['MTs'];
+        $sma = $schools['MA'];
 
         // 1b. Academic Year & Semesters
         $activeYear = AcademicYear::create([
@@ -48,8 +48,8 @@ class DatabaseSeeder extends Seeder {
         $classGroupsByLevel = [];
         $levelDefinitions = [
             'SD' => range(1, 6),
-            'SMP' => range(7, 9),
-            'SMA' => range(10, 12),
+            'MTs' => range(7, 9),
+            'MA' => range(10, 12),
             'SMK' => range(10, 12),
         ];
         foreach ($levelDefinitions as $lvl => $nums) {
@@ -116,21 +116,106 @@ class DatabaseSeeder extends Seeder {
         ]);
 
         User::create([
-            'name' => 'Kepala Sekolah SMA',
+            'name' => 'Kepala Sekolah MA',
             'username' => 'kepala',
             'password' => Hash::make('kepala123'),
             'role' => 'kepala',
             'school_id' => $sma->id,
         ]);
 
-        // 4. Guru per Mapel (MTK, Bahasa Inggris, Bahasa Indonesia) & Demo
+        User::create([
+            'name' => 'Kepala Sekolah SD',
+            'username' => 'kepala_sd',
+            'password' => Hash::make('kepala123'),
+            'role' => 'kepala',
+            'school_id' => $sd->id,
+        ]);
+
+        User::create([
+            'name' => 'Kepala Sekolah MTs',
+            'username' => 'kepala_mts',
+            'password' => Hash::make('kepala123'),
+            'role' => 'kepala',
+            'school_id' => $smp->id,
+        ]);
+
+        // 4. Guru per Mapel & Unit (SD, MTs, MA)
+        // 4a. Guru SD
+        $guruSdMtk = User::create([
+            'name' => 'Guru Matematika SD',
+            'username' => 'guru_sd_mtk',
+            'password' => Hash::make('guru123'),
+            'role' => 'guru',
+            'school_id' => $sd->id,
+            'subject_id' => $subjects['SD']['MTK']->id,
+        ]);
+        $guruSdInggris = User::create([
+            'name' => 'Guru Bahasa Inggris SD',
+            'username' => 'guru_sd_inggris',
+            'password' => Hash::make('guru123'),
+            'role' => 'guru',
+            'school_id' => $sd->id,
+            'subject_id' => $subjects['SD']['BIG']->id,
+        ]);
+        $guruSdIndo = User::create([
+            'name' => 'Guru Bahasa Indonesia SD',
+            'username' => 'guru_sd_indo',
+            'password' => Hash::make('guru123'),
+            'role' => 'guru',
+            'school_id' => $sd->id,
+            'subject_id' => $subjects['SD']['BIN']->id,
+        ]);
+        $guruSdPai = User::create([
+            'name' => 'Guru PAI SD',
+            'username' => 'guru_sd_pai',
+            'password' => Hash::make('guru123'),
+            'role' => 'guru',
+            'school_id' => $sd->id,
+            'subject_id' => $subjects['SD']['PAI']->id,
+        ]);
+
+        // 4b. Guru MTs
+        $guruMtsMtk = User::create([
+            'name' => 'Guru Matematika MTs',
+            'username' => 'guru_mts_mtk',
+            'password' => Hash::make('guru123'),
+            'role' => 'guru',
+            'school_id' => $smp->id,
+            'subject_id' => $subjects['MTs']['MTK']->id,
+        ]);
+        $guruMtsInggris = User::create([
+            'name' => 'Guru Bahasa Inggris MTs',
+            'username' => 'guru_mts_inggris',
+            'password' => Hash::make('guru123'),
+            'role' => 'guru',
+            'school_id' => $smp->id,
+            'subject_id' => $subjects['MTs']['BIG']->id,
+        ]);
+        $guruMtsIndo = User::create([
+            'name' => 'Guru Bahasa Indonesia MTs',
+            'username' => 'guru_mts_indo',
+            'password' => Hash::make('guru123'),
+            'role' => 'guru',
+            'school_id' => $smp->id,
+            'subject_id' => $subjects['MTs']['BIN']->id,
+        ]);
+        $guruMtsPai = User::create([
+            'name' => 'Guru PAI MTs',
+            'username' => 'guru_mts_pai',
+            'password' => Hash::make('guru123'),
+            'role' => 'guru',
+            'school_id' => $smp->id,
+            'subject_id' => $subjects['MTs']['PAI']->id,
+        ]);
+
+        // 4c. Guru MA (MTK, Bahasa Inggris, Bahasa Indonesia, PAI)
         $guruMtk = User::create([
             'name' => 'Guru Matematika',
             'username' => 'guru_mtk',
             'password' => Hash::make('guru123'),
             'role' => 'guru',
             'school_id' => $sma->id,
-            'subject_id' => $subjects['SMA']['MTK']->id,
+            'subject_id' => $subjects['MA']['MTK']->id,
         ]);
 
         $guruInggris = User::create([
@@ -139,7 +224,7 @@ class DatabaseSeeder extends Seeder {
             'password' => Hash::make('guru123'),
             'role' => 'guru',
             'school_id' => $sma->id,
-            'subject_id' => $subjects['SMA']['BIG']->id,
+            'subject_id' => $subjects['MA']['BIG']->id,
         ]);
 
         $guruIndo = User::create([
@@ -148,7 +233,7 @@ class DatabaseSeeder extends Seeder {
             'password' => Hash::make('guru123'),
             'role' => 'guru',
             'school_id' => $sma->id,
-            'subject_id' => $subjects['SMA']['BIN']->id,
+            'subject_id' => $subjects['MA']['BIN']->id,
         ]);
 
         $guruDemo = User::create([
@@ -157,7 +242,7 @@ class DatabaseSeeder extends Seeder {
             'password' => Hash::make('guru123'),
             'role' => 'guru',
             'school_id' => $sma->id,
-            'subject_id' => $subjects['SMA']['PAI']->id,
+            'subject_id' => $subjects['MA']['PAI']->id,
         ]);
 
         // 5. Random Students separated by level:
@@ -186,12 +271,12 @@ class DatabaseSeeder extends Seeder {
                 'classes' => ['Kelas 1', 'Kelas 2', 'Kelas 3', 'Kelas 4', 'Kelas 5', 'Kelas 6'],
                 'baseAge' => 7,
             ],
-            'SMP' => [
+            'MTs' => [
                 'school' => $smp,
                 'classes' => ['Kelas 7', 'Kelas 8', 'Kelas 9'],
                 'baseAge' => 13,
             ],
-            'SMA' => [
+            'MA' => [
                 'school' => $sma,
                 'classes' => ['Kelas 10', 'Kelas 11', 'Kelas 12'],
                 'baseAge' => 16,
@@ -266,33 +351,74 @@ class DatabaseSeeder extends Seeder {
             }
         }
 
-        // 5b. Teacher Assignments (SMA)
+        // 5b. Teacher Assignments (SD, MTs, MA)
+        $sdClasses = ['Kelas 1', 'Kelas 2', 'Kelas 3', 'Kelas 4', 'Kelas 5', 'Kelas 6'];
+        foreach ([
+            [$guruSdMtk, $subjects['SD']['MTK']],
+            [$guruSdInggris, $subjects['SD']['BIG']],
+            [$guruSdIndo, $subjects['SD']['BIN']],
+            [$guruSdPai, $subjects['SD']['PAI']],
+        ] as [$teacher, $subj]) {
+            foreach ($sdClasses as $clsName) {
+                TeacherAssignment::create([
+                    'teacher_id' => $teacher->id,
+                    'school_id' => $sd->id,
+                    'subject_id' => $subj->id,
+                    'class_group_id' => $classGroupsByLevel['SD'][$clsName]->id,
+                    'academic_year_id' => $activeYear->id,
+                    'semester_id' => $activeSemester->id,
+                    'is_active' => true,
+                ]);
+            }
+        }
+
+        $mtsClasses = ['Kelas 7', 'Kelas 8', 'Kelas 9'];
+        foreach ([
+            [$guruMtsMtk, $subjects['MTs']['MTK']],
+            [$guruMtsInggris, $subjects['MTs']['BIG']],
+            [$guruMtsIndo, $subjects['MTs']['BIN']],
+            [$guruMtsPai, $subjects['MTs']['PAI']],
+        ] as [$teacher, $subj]) {
+            foreach ($mtsClasses as $clsName) {
+                TeacherAssignment::create([
+                    'teacher_id' => $teacher->id,
+                    'school_id' => $smp->id,
+                    'subject_id' => $subj->id,
+                    'class_group_id' => $classGroupsByLevel['MTs'][$clsName]->id,
+                    'academic_year_id' => $activeYear->id,
+                    'semester_id' => $activeSemester->id,
+                    'is_active' => true,
+                ]);
+            }
+        }
+
         $smaClasses = ['Kelas 10', 'Kelas 11', 'Kelas 12'];
         foreach ([
-            [$guruMtk, $subjects['SMA']['MTK']],
-            [$guruInggris, $subjects['SMA']['BIG']],
-            [$guruIndo, $subjects['SMA']['BIN']],
-            [$guruDemo, $subjects['SMA']['PAI']],
+            [$guruMtk, $subjects['MA']['MTK']],
+            [$guruInggris, $subjects['MA']['BIG']],
+            [$guruIndo, $subjects['MA']['BIN']],
+            [$guruDemo, $subjects['MA']['PAI']],
         ] as [$teacher, $subj]) {
             foreach ($smaClasses as $clsName) {
                 TeacherAssignment::create([
                     'teacher_id' => $teacher->id,
                     'school_id' => $sma->id,
                     'subject_id' => $subj->id,
-                    'class_group_id' => $classGroupsByLevel['SMA'][$clsName]->id,
+                    'class_group_id' => $classGroupsByLevel['MA'][$clsName]->id,
                     'academic_year_id' => $activeYear->id,
                     'semester_id' => $activeSemester->id,
+                    'is_active' => true,
                 ]);
             }
         }
 
         // 6. Assessments & Scores per Guru (SMA)
-        $mtkSub = $subjects['SMA']['MTK'];
+        $mtkSub = $subjects['MA']['MTK'];
         $aMtk1 = Assessment::create([
             'school_id' => $sma->id,
             'academic_year_id' => $activeYear->id,
             'semester_id' => $activeSemester->id,
-            'class_group_id' => $classGroupsByLevel['SMA']['Kelas 10']->id,
+            'class_group_id' => $classGroupsByLevel['MA']['Kelas 10']->id,
             'subject_id' => $mtkSub->id,
             'teacher_id' => $guruMtk->id,
             'title' => 'Tugas 1 - Persamaan Kuadrat',
@@ -302,7 +428,7 @@ class DatabaseSeeder extends Seeder {
             'date' => Carbon::now()->subDays(12),
             'max_score' => 100,
         ]);
-        foreach ($studentsBySchoolClass['SMA']['Kelas 10'] as $st) {
+        foreach ($studentsBySchoolClass['MA']['Kelas 10'] as $st) {
             Score::create(['assessment_id' => $aMtk1->id, 'student_id' => $st->id, 'score' => rand(80, 95)]);
         }
 
@@ -317,7 +443,7 @@ class DatabaseSeeder extends Seeder {
             'date' => Carbon::now()->subDays(5),
             'max_score' => 100,
         ]);
-        foreach ($studentsBySchoolClass['SMA']['Kelas 10'] as $st) {
+        foreach ($studentsBySchoolClass['MA']['Kelas 10'] as $st) {
             Score::create(['assessment_id' => $aMtk2->id, 'student_id' => $st->id, 'score' => rand(75, 92)]);
         }
 
@@ -332,11 +458,11 @@ class DatabaseSeeder extends Seeder {
             'date' => Carbon::now()->subDays(10),
             'max_score' => 100,
         ]);
-        foreach ($studentsBySchoolClass['SMA']['Kelas 11'] as $st) {
+        foreach ($studentsBySchoolClass['MA']['Kelas 11'] as $st) {
             Score::create(['assessment_id' => $aMtk3->id, 'student_id' => $st->id, 'score' => rand(78, 90)]);
         }
 
-        $ingSub = $subjects['SMA']['BIG'];
+        $ingSub = $subjects['MA']['BIG'];
         $aIng1 = Assessment::create([
             'school_id' => $sma->id,
             'subject_id' => $ingSub->id,
@@ -348,7 +474,7 @@ class DatabaseSeeder extends Seeder {
             'date' => Carbon::now()->subDays(8),
             'max_score' => 100,
         ]);
-        foreach ($studentsBySchoolClass['SMA']['Kelas 10'] as $st) {
+        foreach ($studentsBySchoolClass['MA']['Kelas 10'] as $st) {
             Score::create(['assessment_id' => $aIng1->id, 'student_id' => $st->id, 'score' => rand(82, 98)]);
         }
 
@@ -363,11 +489,11 @@ class DatabaseSeeder extends Seeder {
             'date' => Carbon::now()->subDays(4),
             'max_score' => 100,
         ]);
-        foreach ($studentsBySchoolClass['SMA']['Kelas 12'] as $st) {
+        foreach ($studentsBySchoolClass['MA']['Kelas 12'] as $st) {
             Score::create(['assessment_id' => $aIng2->id, 'student_id' => $st->id, 'score' => rand(77, 94)]);
         }
 
-        $indoSub = $subjects['SMA']['BIN'];
+        $indoSub = $subjects['MA']['BIN'];
         $aIndo1 = Assessment::create([
             'school_id' => $sma->id,
             'subject_id' => $indoSub->id,
@@ -379,7 +505,7 @@ class DatabaseSeeder extends Seeder {
             'date' => Carbon::now()->subDays(9),
             'max_score' => 100,
         ]);
-        foreach ($studentsBySchoolClass['SMA']['Kelas 10'] as $st) {
+        foreach ($studentsBySchoolClass['MA']['Kelas 10'] as $st) {
             Score::create(['assessment_id' => $aIndo1->id, 'student_id' => $st->id, 'score' => rand(80, 93)]);
         }
 
@@ -394,11 +520,11 @@ class DatabaseSeeder extends Seeder {
             'date' => Carbon::now()->subDays(6),
             'max_score' => 100,
         ]);
-        foreach ($studentsBySchoolClass['SMA']['Kelas 11'] as $st) {
+        foreach ($studentsBySchoolClass['MA']['Kelas 11'] as $st) {
             Score::create(['assessment_id' => $aIndo2->id, 'student_id' => $st->id, 'score' => rand(84, 96)]);
         }
 
-        $paiSub = $subjects['SMA']['PAI'];
+        $paiSub = $subjects['MA']['PAI'];
         $aPai1 = Assessment::create([
             'school_id' => $sma->id,
             'subject_id' => $paiSub->id,
@@ -410,15 +536,18 @@ class DatabaseSeeder extends Seeder {
             'date' => Carbon::now()->subDays(7),
             'max_score' => 100,
         ]);
-        foreach ($studentsBySchoolClass['SMA']['Kelas 10'] as $st) {
+        foreach ($studentsBySchoolClass['MA']['Kelas 10'] as $st) {
             Score::create(['assessment_id' => $aPai1->id, 'student_id' => $st->id, 'score' => rand(85, 98)]);
         }
 
-        // Sample Assessments for SD & SMP
+        // Sample Assessments for SD & MTs
         $aSd1 = Assessment::create([
             'school_id' => $sd->id,
+            'academic_year_id' => $activeYear->id,
+            'semester_id' => $activeSemester->id,
+            'class_group_id' => $classGroupsByLevel['SD']['Kelas 1']->id,
             'subject_id' => $subjects['SD']['MTK']->id,
-            'teacher_id' => 1,
+            'teacher_id' => $guruSdMtk->id,
             'title' => 'Latihan Berhitung Dasar',
             'type' => 'Tugas',
             'category' => 'Formatif',
@@ -432,8 +561,11 @@ class DatabaseSeeder extends Seeder {
 
         $aSmp1 = Assessment::create([
             'school_id' => $smp->id,
-            'subject_id' => $subjects['SMP']['MTK']->id,
-            'teacher_id' => 1,
+            'academic_year_id' => $activeYear->id,
+            'semester_id' => $activeSemester->id,
+            'class_group_id' => $classGroupsByLevel['MTs']['Kelas 7']->id,
+            'subject_id' => $subjects['MTs']['MTK']->id,
+            'teacher_id' => $guruMtsMtk->id,
             'title' => 'Ulangan Bilangan Bulat',
             'type' => 'Ulangan',
             'category' => 'Formatif',
@@ -441,12 +573,12 @@ class DatabaseSeeder extends Seeder {
             'date' => Carbon::now()->subDays(3),
             'max_score' => 100,
         ]);
-        foreach ($studentsBySchoolClass['SMP']['Kelas 7'] as $st) {
+        foreach ($studentsBySchoolClass['MTs']['Kelas 7'] as $st) {
             Score::create(['assessment_id' => $aSmp1->id, 'student_id' => $st->id, 'score' => rand(78, 94)]);
         }
 
         // 7. Attitudes
-        foreach ($studentsBySchoolClass['SMA']['Kelas 10'] as $st) {
+        foreach ($studentsBySchoolClass['MA']['Kelas 10'] as $st) {
             Attitude::create([
                 'student_id' => $st->id,
                 'teacher_id' => $guruMtk->id,
@@ -459,7 +591,7 @@ class DatabaseSeeder extends Seeder {
             ]);
         }
 
-        foreach ($studentsBySchoolClass['SMA']['Kelas 11'] as $st) {
+        foreach ($studentsBySchoolClass['MA']['Kelas 11'] as $st) {
             Attitude::create([
                 'student_id' => $st->id,
                 'teacher_id' => $guruIndo->id,
