@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up():void{Schema::create('attitudes',function(Blueprint $t){$t->id();$t->foreignId('student_id')->constrained()->cascadeOnDelete();$t->foreignId('teacher_id')->constrained('users')->cascadeOnDelete();$t->string('semester');$t->unsignedTinyInteger('discipline')->default(3);$t->unsignedTinyInteger('responsibility')->default(3);$t->unsignedTinyInteger('honesty')->default(3);$t->unsignedTinyInteger('cooperation')->default(3);$t->text('note')->nullable();$t->timestamps();$t->unique(['student_id','semester']);});} public function down():void{Schema::dropIfExists('attitudes');} };
